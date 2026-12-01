@@ -1,5 +1,5 @@
 {
-  "discoveredAt": "2026-11-29T21:08:48.857Z",
+  "discoveredAt": "2026-12-01T02:53:38.693Z",
   "matches": [
     {
       "id": "d9a770df-eca3-4b8a-8368-7a9b842ff42b",
@@ -130,8 +130,8 @@
       "venue": "Hagley Oval, Christchurch",
       "series": "India in New Zealand (2nd Test)",
       "started": true,
-      "ended": false,
-      "status": "Day 4: Stumps - India need 303 runs"
+      "ended": true,
+      "status": "Match drawn"
     },
     {
       "id": "514bf902-7ce1-47b7-a653-8dff4166ba64",
