@@ -80,6 +80,10 @@
   dl.details { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.55rem 1rem; font-size: 0.92rem; }
   dl.details dt { color: var(--cream-dim); }
   dl.details dd { margin: 0; }
+  .calendar { margin-top: 2.5rem; text-align: center; font-size: 0.95rem; color: var(--cream-dim); }
+  .calendar p { margin: 0 0 0.4rem; }
+  .calendar a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(200, 163, 90, 0.45); }
+  .calendar a:hover, .calendar a:focus { color: var(--cream); border-bottom-color: var(--cream); }
   footer { margin-top: 3rem; text-align: center; color: var(--cream-dim); font-size: 0.8rem; opacity: 0.75; }
   .upcoming-wrap { margin-top: 2.5rem; }
   .upcoming-heading {
@@ -118,46 +122,22 @@
       <ul id="upcoming-list" class="upcoming-list"></ul>
     </div>
 
+    <div class="calendar">
+      <p>Add every Test to your calendar &mdash; it updates itself:</p>
+      <a href="webcal://whenistestcricketonnext.com/tests.ics">iPhone, Mac or Outlook</a>
+      &nbsp;·&nbsp;
+      <a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fwhenistestcricketonnext.com%2Ftests.ics" target="_blank" rel="noopener">Google Calendar</a>
+    </div>
+
     <footer>Schedule updates automatically · times shown in your local timezone</footer>
   </div>
 
+<script src="hand-edits.js"></script>
 <script>
   // The fixtures come from data/schedule.json, which a GitHub job refreshes
   // every hour from CricketData.org (see scripts/update-schedule.mjs).
   //
-  // HAND_EDITS is for the things CricketData doesn't know or gets wrong.
-  // Each entry is matched to a Test by home team, away team and start date
-  // (within two days). Use the team names exactly as the site shows them,
-  // with " (w)" for women's teams.
-  //   watch: { home, away, uk } — channels in the home country, the away
-  //                                country and UK/Ireland (leave out any not known)
-  //   broadcaster:  "..."         — a single line of text instead
-  //   start:        "...Z"          — corrects CricketData's start time (GMT)
-  //   hide: true                    — removes a Test from the site
-  const AUS_NZ_WATCH = { home: "Seven / 7plus, Fox Cricket / Kayo Sports", away: "Sky Sport", uk: "TNT Sports" };
-  const HAND_EDITS = [
-    { home: "South Africa", away: "Australia", date: "2026-10-18",
-      watch: { home: "SuperSport", away: "Fox Cricket / Kayo Sports", uk: "Sky Sports" } },
-    { home: "South Africa", away: "Australia", date: "2026-10-27",
-      watch: { home: "SuperSport", away: "Fox Cricket / Kayo Sports", uk: "Sky Sports" } },
-    { home: "South Africa", away: "Bangladesh", date: "2026-11-23",
-      watch: { home: "SuperSport", away: "Rabbithole Prime", uk: "Sky Sports" } },
-    // CricketData has Christchurch at 22:00 GMT on 27 Nov; it starts 11:00 local on 27 Nov, 22:00 GMT on 26 Nov.
-    { home: "New Zealand", away: "India", date: "2026-11-27", start: "2026-11-26T22:00:00Z",
-      watch: { home: "Sky Sport", away: "Sony Sports Network / Sony LIV", uk: "TNT Sports" } },
-    { home: "South Africa (w)", away: "India (w)", date: "2026-12-09",
-      watch: { home: "SuperSport", away: "Star Sports / JioHotstar", uk: "Sky Sports" } },
-    { home: "South Africa", away: "England", date: "2026-12-17", broadcaster: "Sky Sports Cricket" },
-    { home: "South Africa", away: "England", date: "2026-12-26", broadcaster: "Sky Sports Cricket" },
-    { home: "South Africa", away: "England", date: "2027-01-03", broadcaster: "Sky Sports Cricket" },
-    // Australia v New Zealand: Seven/7plus free-to-air and Fox Cricket/Kayo in AUS, Sky Sport in NZ, TNT Sports in UK/Ireland.
-    { home: "Australia", away: "New Zealand", date: "2026-12-09", watch: AUS_NZ_WATCH },
-    { home: "Australia", away: "New Zealand", date: "2026-12-17", watch: AUS_NZ_WATCH },
-    // CricketData has the MCG Boxing Day Test at 11:30 GMT on 26 Dec; it starts 10:30 local, 23:30 GMT on 25 Dec.
-    { home: "Australia", away: "New Zealand", date: "2026-12-26", start: "2026-12-25T23:30:00Z", watch: AUS_NZ_WATCH },
-    // CricketData has the SCG Test at 23:30 GMT on 4 Jan; it starts 10:30 local on 4 Jan, 23:30 GMT on 3 Jan.
-    { home: "Australia", away: "New Zealand", date: "2027-01-04", start: "2027-01-03T23:30:00Z", watch: AUS_NZ_WATCH }
-  ];
+  // Broadcasters and corrections live in hand-edits.js.
   const SHORT_NAMES = {
     "Afghanistan": "AFG", "Australia": "AUS", "Bangladesh": "BAN", "England": "ENG",
     "India": "IND", "Ireland": "IRE", "New Zealand": "NZ", "Pakistan": "PAK",
