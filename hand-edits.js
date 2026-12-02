@@ -1,5 +1,5 @@
 // Hand edits for whenistestcricketonnext.com
-// Used by the page (index.html) and by the calendar feed (scripts/build-calendar.mjs).
+// Loaded by the page (index.html).
 //
 // HAND_EDITS is for the things CricketData doesn't know or gets wrong.
 // Each entry is matched to a Test by home team, away team and start date

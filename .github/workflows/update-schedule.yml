@@ -8,7 +8,6 @@ on:
     branches: [main]
     paths:
       - 'scripts/update-schedule.mjs'
-      - 'scripts/build-calendar.mjs'
       - 'hand-edits.js'
       - '.github/workflows/update-schedule.yml'
 
@@ -31,13 +30,11 @@ jobs:
         env:
           CRICKETDATA_API_KEY: ${{ secrets.CRICKETDATA_API_KEY }}
         run: node scripts/update-schedule.mjs
-      - name: Build the calendar feed
-        run: node scripts/build-calendar.mjs
       - name: Save the schedule if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ tests.ics
+          git add data/
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update Test schedule from CricketData"
           git pull --rebase origin main

@@ -80,10 +80,6 @@
   dl.details { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.55rem 1rem; font-size: 0.92rem; }
   dl.details dt { color: var(--cream-dim); }
   dl.details dd { margin: 0; }
-  .calendar { margin-top: 2.5rem; text-align: center; font-size: 0.95rem; color: var(--cream-dim); }
-  .calendar p { margin: 0 0 0.4rem; }
-  .calendar a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(200, 163, 90, 0.45); }
-  .calendar a:hover, .calendar a:focus { color: var(--cream); border-bottom-color: var(--cream); }
   footer { margin-top: 3rem; text-align: center; color: var(--cream-dim); font-size: 0.8rem; opacity: 0.75; }
   .upcoming-wrap { margin-top: 2.5rem; }
   .upcoming-heading {
@@ -120,13 +116,6 @@
     <div id="upcoming-wrap" class="upcoming-wrap" hidden>
       <h2 class="upcoming-heading">Coming up after that</h2>
       <ul id="upcoming-list" class="upcoming-list"></ul>
-    </div>
-
-    <div class="calendar">
-      <p>Add every Test to your calendar &mdash; it updates itself:</p>
-      <a href="webcal://whenistestcricketonnext.com/tests.ics">iPhone, Mac or Outlook</a>
-      &nbsp;·&nbsp;
-      <a href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fwhenistestcricketonnext.com%2Ftests.ics" target="_blank" rel="noopener">Google Calendar</a>
     </div>
 
     <footer>Schedule updates automatically · times shown in your local timezone</footer>
