@@ -1,18 +1,6 @@
 {
-  "discoveredAt": "2026-12-07T14:14:37.401Z",
+  "discoveredAt": "2026-12-08T14:48:51.431Z",
   "matches": [
-    {
-      "id": "d9a770df-eca3-4b8a-8368-7a9b842ff42b",
-      "seriesId": "f22b3d83-634e-4ccd-8a36-9928bfb79d26",
-      "home": "Afghanistan",
-      "away": "Bangladesh",
-      "start": "2026-10-09T00:00:00Z",
-      "venue": "Sheikh Zayed Stadium, Abu Dhabi",
-      "series": "Afghanistan vs Bangladesh in UAE (One-off Test)",
-      "started": true,
-      "ended": true,
-      "status": "Match drawn"
-    },
     {
       "id": "e690b55f-e5ea-4b28-ac72-323d81d14291",
       "seriesId": "afc051fd-79b4-4635-8f3a-7cda1dd50f02",
@@ -50,18 +38,6 @@
       "status": "Day 4: Stumps - Zimbabwe lead by 154 runs"
     },
     {
-      "id": "0c09b5c9-b9dc-46a4-884b-c9d546ba3b10",
-      "seriesId": "a67cb0af-300c-4449-8e80-e006301e5706",
-      "home": "Pakistan",
-      "away": "Sri Lanka",
-      "start": "2026-11-09T05:00:00Z",
-      "venue": "Rawalpindi Cricket Stadium, Rawalpindi",
-      "series": "Sri Lanka in Pakistan (1st Test)",
-      "started": true,
-      "ended": false,
-      "status": "Day 4: Stumps - Pakistan lead by 45 runs"
-    },
-    {
       "id": "57c2fd02-75b1-49c8-9a02-b300f903f7a4",
       "seriesId": "7d61737b-c4d8-4f44-b8cb-309ce4d9c57a",
       "home": "Afghanistan",
@@ -84,18 +60,6 @@
       "started": true,
       "ended": true,
       "status": "South Africa won by 9 wkts"
-    },
-    {
-      "id": "f5e3ea0a-1952-4abc-bde1-597cf73cf330",
-      "seriesId": "a67cb0af-300c-4449-8e80-e006301e5706",
-      "home": "Pakistan",
-      "away": "Sri Lanka",
-      "start": "2026-11-17T05:00:00Z",
-      "venue": "Rawalpindi Cricket Stadium, Rawalpindi",
-      "series": "Sri Lanka in Pakistan (2nd Test)",
-      "started": true,
-      "ended": true,
-      "status": "Pakistan won by 8 wkts"
     },
     {
       "id": "163a0512-5f23-4446-b450-fa888e36038e",
