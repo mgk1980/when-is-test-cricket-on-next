@@ -1,5 +1,5 @@
 {
-  "discoveredAt": "2026-12-08T14:48:51.431Z",
+  "discoveredAt": "2026-12-09T12:23:41.765Z",
   "matches": [
     {
       "id": "e690b55f-e5ea-4b28-ac72-323d81d14291",
@@ -105,9 +105,9 @@
       "start": "2026-12-09T02:20:00Z",
       "venue": "Perth Stadium, Perth",
       "series": "New Zealand in Australia (1st Test)",
-      "started": false,
+      "started": true,
       "ended": false,
-      "status": "Match starts at Dec 09, 02:20 GMT"
+      "status": "Day 1: Stumps - Australia opt to bat"
     },
     {
       "id": "fc7f7d9f-bcb7-4877-a556-094a9057cddb",
@@ -117,9 +117,9 @@
       "start": "2026-12-09T08:00:00Z",
       "venue": "St George's Park, Gqeberha",
       "series": "India Women in South Africa (One-off Test)",
-      "started": false,
+      "started": true,
       "ended": false,
-      "status": "Match starts at Dec 09, 08:00 GMT"
+      "status": "Day 1: 2nd Session - South Africa Women opt to bat"
     },
     {
       "id": "180e1d99-7962-4254-87be-4388b6fe7a05",
