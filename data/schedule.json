@@ -107,7 +107,7 @@
       "series": "New Zealand in Australia (1st Test)",
       "started": true,
       "ended": false,
-      "status": "Day 4: 1st Session - New Zealand lead by 22 runs"
+      "status": "Day 4: Stumps - Australia lead by 84 runs"
     },
     {
       "id": "fc7f7d9f-bcb7-4877-a556-094a9057cddb",
@@ -118,8 +118,8 @@
       "venue": "St George's Park, Gqeberha",
       "series": "India Women in South Africa (One-off Test)",
       "started": true,
-      "ended": false,
-      "status": "Day 3: Stumps - South Africa Women trail by 22 runs"
+      "ended": true,
+      "status": "Match drawn"
     },
     {
       "id": "180e1d99-7962-4254-87be-4388b6fe7a05",
