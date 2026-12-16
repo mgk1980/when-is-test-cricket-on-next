@@ -121,7 +121,10 @@
     <footer>Schedule updates automatically · times shown in your local timezone</footer>
   </div>
 
-<script src="hand-edits.js"></script>
+<script>
+  // A new address on every visit, so browsers never show an old copy of the TV listings.
+  document.write('<script src="hand-edits.js?t=' + Date.now() + '"><\/script>');
+</script>
 <script>
   // The fixtures come from data/schedule.json, which a GitHub job refreshes
   // every hour from CricketData.org (see scripts/update-schedule.mjs).
