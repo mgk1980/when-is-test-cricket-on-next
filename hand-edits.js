@@ -11,6 +11,8 @@
 //   start:        "...Z"          — corrects CricketData's start time (GMT)
 //   hide: true                    — removes a Test from the site
 var AUS_NZ_WATCH = { home: "Seven / 7plus, Fox Cricket / Kayo Sports", away: "Sky Sport", uk: "TNT Sports" };
+// England is the away side, so its channel is the UK/Ireland one; no separate away entry.
+var SA_ENG_WATCH = { home: "SuperSport", uk: "Sky Sports" };
 var HAND_EDITS = [
   { home: "South Africa", away: "Australia", date: "2026-10-18",
     watch: { home: "SuperSport", away: "Fox Cricket / Kayo Sports", uk: "Sky Sports" } },
@@ -23,9 +25,9 @@ var HAND_EDITS = [
     watch: { home: "Sky Sport", away: "Sony Sports Network / Sony LIV", uk: "TNT Sports" } },
   { home: "South Africa (w)", away: "India (w)", date: "2026-12-09",
     watch: { home: "SuperSport", away: "Star Sports / JioHotstar", uk: "Sky Sports" } },
-  { home: "South Africa", away: "England", date: "2026-12-17", broadcaster: "Sky Sports Cricket" },
-  { home: "South Africa", away: "England", date: "2026-12-26", broadcaster: "Sky Sports Cricket" },
-  { home: "South Africa", away: "England", date: "2027-01-03", broadcaster: "Sky Sports Cricket" },
+  { home: "South Africa", away: "England", date: "2026-12-17", watch: SA_ENG_WATCH },
+  { home: "South Africa", away: "England", date: "2026-12-26", watch: SA_ENG_WATCH },
+  { home: "South Africa", away: "England", date: "2027-01-03", watch: SA_ENG_WATCH },
   // Australia v New Zealand: Seven/7plus free-to-air and Fox Cricket/Kayo in AUS, Sky Sport in NZ, TNT Sports in UK/Ireland.
   { home: "Australia", away: "New Zealand", date: "2026-12-09", watch: AUS_NZ_WATCH },
   { home: "Australia", away: "New Zealand", date: "2026-12-17", watch: AUS_NZ_WATCH },
