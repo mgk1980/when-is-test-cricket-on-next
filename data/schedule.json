@@ -131,7 +131,7 @@
       "series": "New Zealand in Australia (2nd Test)",
       "started": true,
       "ended": false,
-      "status": "Day 1: 1st Session - New Zealand opt to bat"
+      "status": "Day 1: Stumps - New Zealand opt to bat"
     },
     {
       "id": "331337d2-5c24-4478-ad50-298525724c95",
@@ -141,9 +141,9 @@
       "start": "2026-12-17T08:00:00Z",
       "venue": "The Wanderers Stadium, Johannesburg",
       "series": "England in South Africa (1st Test)",
-      "started": false,
+      "started": true,
       "ended": false,
-      "status": "Match starts at Dec 17, 08:00 GMT"
+      "status": "Day 1: 1st Session - England opt to bat"
     },
     {
       "id": "549686c8-e049-479d-8832-a253a3438830",
