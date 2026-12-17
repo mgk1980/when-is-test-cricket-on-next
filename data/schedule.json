@@ -129,9 +129,9 @@
       "start": "2026-12-17T00:30:00Z",
       "venue": "Adelaide Oval, Adelaide",
       "series": "New Zealand in Australia (2nd Test)",
-      "started": false,
+      "started": true,
       "ended": false,
-      "status": "Match starts at Dec 17, 00:30 GMT"
+      "status": "Day 1: 1st Session - New Zealand opt to bat"
     },
     {
       "id": "331337d2-5c24-4478-ad50-298525724c95",
