@@ -1,5 +1,5 @@
 {
-  "discoveredAt": "2026-12-19T14:27:11.318Z",
+  "discoveredAt": "2026-12-20T15:42:41.561Z",
   "matches": [
     {
       "id": "e690b55f-e5ea-4b28-ac72-323d81d14291",
@@ -142,8 +142,8 @@
       "venue": "The Wanderers Stadium, Johannesburg",
       "series": "England in South Africa (1st Test)",
       "started": true,
-      "ended": false,
-      "status": "Day 4: Lunch Break - South Africa need 322 runs"
+      "ended": true,
+      "status": "England won by 218 runs"
     },
     {
       "id": "549686c8-e049-479d-8832-a253a3438830",
