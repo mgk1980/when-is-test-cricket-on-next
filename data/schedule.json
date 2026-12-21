@@ -1,30 +1,6 @@
 {
-  "discoveredAt": "2026-12-20T15:42:41.561Z",
+  "discoveredAt": "2026-12-21T17:34:33.352Z",
   "matches": [
-    {
-      "id": "e690b55f-e5ea-4b28-ac72-323d81d14291",
-      "seriesId": "afc051fd-79b4-4635-8f3a-7cda1dd50f02",
-      "home": "Bangladesh",
-      "away": "West Indies",
-      "start": "2026-10-28T03:30:00Z",
-      "venue": "Shere Bangla National Stadium, Dhaka",
-      "series": "West Indies in Bangladesh (1st Test)",
-      "started": true,
-      "ended": true,
-      "status": "West Indies won by 8 wkts"
-    },
-    {
-      "id": "29f0a681-bd9b-40c4-af2d-cae8b5ad4efb",
-      "seriesId": "afc051fd-79b4-4635-8f3a-7cda1dd50f02",
-      "home": "Bangladesh",
-      "away": "West Indies",
-      "start": "2026-11-05T03:30:00Z",
-      "venue": "Sylhet International Cricket Stadium, Sylhet",
-      "series": "West Indies in Bangladesh (2nd Test)",
-      "started": true,
-      "ended": false,
-      "status": "Day 4: Stumps - West Indies lead by 315 runs"
-    },
     {
       "id": "8ad504bb-250d-41e3-b7cc-12cb65ea6e32",
       "seriesId": "7d61737b-c4d8-4f44-b8cb-309ce4d9c57a",
@@ -62,18 +38,6 @@
       "status": "South Africa won by 9 wkts"
     },
     {
-      "id": "163a0512-5f23-4446-b450-fa888e36038e",
-      "seriesId": "9f0a2527-1508-42b3-9945-4ade13fd4b5a",
-      "home": "New Zealand",
-      "away": "India",
-      "start": "2026-11-19T22:00:00Z",
-      "venue": "Basin Reserve, Wellington",
-      "series": "India in New Zealand (1st Test)",
-      "started": true,
-      "ended": true,
-      "status": "Match drawn"
-    },
-    {
       "id": "a1b375bd-c1c7-42ae-b10a-d67a7b727e87",
       "seriesId": "7acadb0c-bc4e-4c91-8c47-7bbe53f2227b",
       "home": "South Africa",
@@ -84,18 +48,6 @@
       "started": true,
       "ended": true,
       "status": "South Africa won by an innings and 219 runs"
-    },
-    {
-      "id": "c81e7d49-463b-478a-bc28-06608c6466d2",
-      "seriesId": "9f0a2527-1508-42b3-9945-4ade13fd4b5a",
-      "home": "New Zealand",
-      "away": "India",
-      "start": "2026-11-27T22:00:00Z",
-      "venue": "Hagley Oval, Christchurch",
-      "series": "India in New Zealand (2nd Test)",
-      "started": true,
-      "ended": true,
-      "status": "Match drawn"
     },
     {
       "id": "514bf902-7ce1-47b7-a653-8dff4166ba64",
@@ -130,8 +82,8 @@
       "venue": "Adelaide Oval, Adelaide",
       "series": "New Zealand in Australia (2nd Test)",
       "started": true,
-      "ended": false,
-      "status": "Day 5: 3rd Session - Australia need 80 runs"
+      "ended": true,
+      "status": "New Zealand won by 77 runs"
     },
     {
       "id": "331337d2-5c24-4478-ad50-298525724c95",
