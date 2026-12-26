@@ -1,30 +1,6 @@
 {
-  "discoveredAt": "2026-12-25T15:43:23.544Z",
+  "discoveredAt": "2026-12-26T13:57:27.327Z",
   "matches": [
-    {
-      "id": "8ad504bb-250d-41e3-b7cc-12cb65ea6e32",
-      "seriesId": "7d61737b-c4d8-4f44-b8cb-309ce4d9c57a",
-      "home": "Afghanistan",
-      "away": "Zimbabwe",
-      "start": "2026-11-05T05:30:00Z",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "series": "Afghanistan vs Zimbabwe in UAE (1st Test)",
-      "started": true,
-      "ended": false,
-      "status": "Day 4: Stumps - Zimbabwe lead by 154 runs"
-    },
-    {
-      "id": "57c2fd02-75b1-49c8-9a02-b300f903f7a4",
-      "seriesId": "7d61737b-c4d8-4f44-b8cb-309ce4d9c57a",
-      "home": "Afghanistan",
-      "away": "Zimbabwe",
-      "start": "2026-11-13T05:30:00Z",
-      "venue": "Sharjah Cricket Stadium, Sharjah",
-      "series": "Afghanistan vs Zimbabwe in UAE (2nd Test)",
-      "started": true,
-      "ended": true,
-      "status": "Zimbabwe won by 57 runs"
-    },
     {
       "id": "f2ccd740-e51f-4cdc-bf0a-fe5c86005503",
       "seriesId": "7acadb0c-bc4e-4c91-8c47-7bbe53f2227b",
@@ -105,9 +81,9 @@
       "start": "2026-12-26T08:00:00Z",
       "venue": "SuperSport Park, Centurion",
       "series": "England in South Africa (2nd Test)",
-      "started": false,
+      "started": true,
       "ended": false,
-      "status": "Match starts at Dec 26, 08:00 GMT"
+      "status": "Day 1: 3rd Session - South Africa opt to bat"
     },
     {
       "id": "5a984dfc-39ac-4833-9d0b-5b080533c12e",
@@ -117,9 +93,9 @@
       "start": "2026-12-26T11:30:00Z",
       "venue": "Melbourne Cricket Ground, Melbourne",
       "series": "New Zealand in Australia (3rd Test)",
-      "started": false,
+      "started": true,
       "ended": false,
-      "status": "Match starts at Dec 25, 23:30 GMT"
+      "status": "Day 1: Stumps - New Zealand opt to bowl"
     },
     {
       "id": "ddb979ef-cd30-4152-bed2-630059d364f0",
