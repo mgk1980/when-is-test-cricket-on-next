@@ -1,5 +1,5 @@
 {
-  "discoveredAt": "2026-12-28T10:51:19.420Z",
+  "discoveredAt": "2026-12-29T11:59:46.810Z",
   "matches": [
     {
       "id": "f2ccd740-e51f-4cdc-bf0a-fe5c86005503",
@@ -83,7 +83,7 @@
       "series": "England in South Africa (2nd Test)",
       "started": true,
       "ended": false,
-      "status": "Day 3: Stumps - South Africa lead by 385 runs"
+      "status": "Day 4: 2nd Session - England need 287 runs"
     },
     {
       "id": "5a984dfc-39ac-4833-9d0b-5b080533c12e",
@@ -95,7 +95,7 @@
       "series": "New Zealand in Australia (3rd Test)",
       "started": true,
       "ended": false,
-      "status": "Day 4: 2nd Session - Australia trail by 23 runs"
+      "status": "Day 4: Stumps - Australia lead by 87 runs"
     },
     {
       "id": "ddb979ef-cd30-4152-bed2-630059d364f0",
