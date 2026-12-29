@@ -82,8 +82,8 @@
       "venue": "SuperSport Park, Centurion",
       "series": "England in South Africa (2nd Test)",
       "started": true,
-      "ended": false,
-      "status": "Day 4: 2nd Session - England need 287 runs"
+      "ended": true,
+      "status": "South Africa won by 191 runs"
     },
     {
       "id": "5a984dfc-39ac-4833-9d0b-5b080533c12e",
