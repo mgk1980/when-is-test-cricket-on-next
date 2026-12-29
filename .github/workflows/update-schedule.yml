@@ -16,26 +16,47 @@ permissions:
 
 concurrency:
   group: update-schedule
-  cancel-in-progress: false
+  # Scheduled runs queue behind the current one and take over when it ends.
+  # A manual run or a code change replaces it straight away.
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a queued run must start from the latest data
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Fetch Tests from CricketData
+      - name: Update the schedule, and keep checking while a Test is live
         env:
           CRICKETDATA_API_KEY: ${{ secrets.CRICKETDATA_API_KEY }}
-        run: node scripts/update-schedule.mjs
-      - name: Save the schedule if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Update Test schedule from CricketData"
-          git pull --rebase origin main
-          git push
+          failed=0
+          stop=$(( $(date +%s) + 5 * 3600 ))
+          while true; do
+            node scripts/update-schedule.mjs || failed=1
+            git add data/
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Update Test schedule from CricketData"
+            fi
+            # Also retries anything an earlier push failed to send.
+            if [ -n "$(git log origin/main..HEAD --oneline)" ]; then
+              if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+                echo "Published"
+              else
+                git rebase --abort 2>/dev/null || true
+                echo "Could not publish; will retry"
+              fi
+            fi
+            if ! node scripts/update-schedule.mjs --any-live; then echo "No Test live; done"; break; fi
+            if [ "$(date +%s)" -ge "$stop" ]; then echo "Handing over to the next run"; break; fi
+            sleep 300
+          done
+          if [ -n "$(git log origin/main..HEAD --oneline)" ]; then failed=1; fi
+          exit $failed

@@ -2,12 +2,13 @@
 // that CricketData.org knows about, from about two months ago to about ten
 // months ahead, with whether each one has started or finished.
 //
-// Runs every 15 minutes on GitHub (.github/workflows/update-schedule.yml),
-// though GitHub often runs scheduled jobs late or skips them.
+// GitHub (.github/workflows/update-schedule.yml) often starts scheduled jobs
+// hours late, so while a Test is live each job stays on for about five hours
+// and calls this script every five minutes. `--any-live` tells it whether to.
 // Once a day it does a full search for Test series. In between, it only
 // re-checks series with a Test that is about to start or is in progress,
-// and spaces those checks out (20 minutes per live series) so a busy day
-// stays inside the free plan's 100 requests. With nothing live it makes
+// and spaces those checks out (20 minutes per live series, or an hour when
+// every live Test is at stumps) so a busy day stays inside the free plan's 100 requests. With nothing live it makes
 // no requests at all.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -17,6 +18,8 @@ const OUT = 'data/schedule.json';
 const STATE = 'data/updater-state.json';
 const GAP_PER_LIVE_SERIES = 20 * 60e3;
 const API = 'https://api.cricapi.com/v1/';
+const STUMPS_GAP = 60 * 60e3;
+const DISCOVERY_RETRY = 3 * 3600e3;
 const HOUR = 3600e3;
 const DAY = 24 * HOUR;
 const REQUEST_CEILING = 95; // stop before the free plan's 100 a day
@@ -143,6 +146,14 @@ function dedupe(matches) {
   return [...byKey.values()].sort((a, b) => a.start.localeCompare(b.start));
 }
 
+// Tests about to start, or started and not yet finished.
+function activeTests(matches, now) {
+  return matches.filter((m) => {
+    const s = Date.parse(m.start);
+    return !m.ended && now >= s - HOUR && now <= s + 6 * DAY;
+  });
+}
+
 async function main() {
   if (!KEY) throw new Error('CRICKETDATA_API_KEY secret is not set');
   const now = Date.now();
@@ -152,38 +163,55 @@ async function main() {
   let state = {};
   try { state = JSON.parse(await readFile(STATE, 'utf8')); } catch { /* first run */ }
 
+  if (process.argv.includes('--any-live')) {
+    process.exitCode = old && activeTests(old.matches, now).length ? 0 : 1;
+    return;
+  }
+
   let matches;
   let discoveredAt = old && old.discoveredAt;
-  const due = !old || !discoveredAt || now - Date.parse(discoveredAt) > 20 * HOUR;
+  const lastTry = Date.parse(state.discoveryFailedAt || '') || 0;
+  let searched = false;
+  const due = (!old || !discoveredAt || now - Date.parse(discoveredAt) > 20 * HOUR)
+    && now - lastTry > DISCOVERY_RETRY;
 
   if (due) {
-    const found = await discover(now);
-    const oldUpcoming = old ? old.matches.filter((m) => Date.parse(m.start) > now).length : 0;
-    const newUpcoming = found.matches.filter((m) => Date.parse(m.start) > now).length;
-    if (old && newUpcoming < oldUpcoming / 2) {
-      // Looks like a bad day at CricketData's end: keep what we had.
-      throw new Error(`Search found only ${newUpcoming} upcoming Tests (had ${oldUpcoming}); keeping previous schedule`);
+    try {
+      const found = await discover(now);
+      const oldUpcoming = old ? old.matches.filter((m) => Date.parse(m.start) > now).length : 0;
+      const newUpcoming = found.matches.filter((m) => Date.parse(m.start) > now).length;
+      if (old && newUpcoming < oldUpcoming / 2) {
+        // Looks like a bad day at CricketData's end: keep what we had.
+        throw new Error(`Search found only ${newUpcoming} upcoming Tests (had ${oldUpcoming}); keeping previous schedule`);
+      }
+      matches = found.matches;
+      discoveredAt = new Date(now).toISOString();
+      delete state.discoveryFailedAt;
+      searched = true;
+      console.log(`Full search: ${found.seriesCount} series, ${matches.length} Tests`);
+    } catch (e) {
+      if (!old) throw e;
+      // Carry on checking live Tests; try the search again in a few hours.
+      console.error(`Full search failed: ${e.message}`);
+      state.discoveryFailedAt = new Date(now).toISOString();
+      process.exitCode = 2;
+      await mkdir('data', { recursive: true });
+      await writeFile(STATE, JSON.stringify(state, null, 2) + '\n');
     }
-    matches = found.matches;
-    discoveredAt = new Date(now).toISOString();
-    console.log(`Full search: ${found.seriesCount} series, ${matches.length} Tests`);
-  } else {
-    // Only re-check series with a Test about to start or not yet finished.
+  }
+
+  if (!searched) {
+    if (!old) throw new Error('No schedule yet, and the last search failed');
     matches = old.matches.slice();
-    const active = new Set(
-      matches
-        .filter((m) => {
-          const s = Date.parse(m.start);
-          return !m.ended && now >= s - HOUR && now <= s + 6 * DAY;
-        })
-        .map((m) => m.seriesId),
-    );
-    const gap = GAP_PER_LIVE_SERIES * active.size;
-    const last = Date.parse(state.lastRefreshAt || '') || 0;
+    const live = activeTests(matches, now);
+    const active = new Set(live.map((m) => m.seriesId));
     if (!active.size) {
       console.log('No Test in progress; nothing to check');
       return;
     }
+    const allAtStumps = live.every((m) => /\bstumps\b/i.test(m.status || ''));
+    const gap = Math.max(GAP_PER_LIVE_SERIES * active.size, allAtStumps ? STUMPS_GAP : 0);
+    const last = Date.parse(state.lastRefreshAt || '') || 0;
     if (now - last < gap - 3 * 60e3) {
       console.log(`Checked ${Math.round((now - last) / 60e3)} min ago; next check due after ${gap / 60e3} min`);
       return;
@@ -196,14 +224,13 @@ async function main() {
         console.log(`Could not refresh series ${id}: ${e.message}`);
       }
     }
-    state.lastRefreshAt = new Date(now).toISOString();
     console.log(`Refreshed ${active.size} active series`);
   }
+  state.lastRefreshAt = new Date(now).toISOString();
 
   const out = { discoveredAt, matches: dedupe(matches) };
   await mkdir('data', { recursive: true });
   await writeFile(OUT, JSON.stringify(out, null, 2) + '\n');
-  if (due) state.lastRefreshAt = new Date(now).toISOString();
   await writeFile(STATE, JSON.stringify(state, null, 2) + '\n');
   console.log(`Wrote ${out.matches.length} Tests; CricketData requests used today: ${hitsToday}`);
 }
