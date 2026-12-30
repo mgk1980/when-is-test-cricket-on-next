@@ -1,5 +1,5 @@
 {
-  "discoveredAt": "2026-12-29T11:59:46.810Z",
+  "discoveredAt": "2026-12-30T15:34:27.055Z",
   "matches": [
     {
       "id": "f2ccd740-e51f-4cdc-bf0a-fe5c86005503",
@@ -94,8 +94,8 @@
       "venue": "Melbourne Cricket Ground, Melbourne",
       "series": "New Zealand in Australia (3rd Test)",
       "started": true,
-      "ended": true,
-      "status": "Match drawn"
+      "ended": false,
+      "status": "Day 5: Play stopped due to rain - New Zealand need 174 runs"
     },
     {
       "id": "ddb979ef-cd30-4152-bed2-630059d364f0",
